@@ -25,26 +25,26 @@ Every terminal state is final. There is no way to move funds out of a remittance
 
 ## Who can do what
 
-| Function         | Signer          | Notes                                       |
-| ---------------- | --------------- | ------------------------------------------- |
-| `register_payee` | payee           | Once per address                            |
-| `set_verified`   | admin           | Trust badge only, not required to receive   |
-| `set_admin`      | admin           | Rotate the admin key                        |
-| `send`           | sender          | Payee must be registered, deadline within 366 days |
-| `claim`          | payee           | Before the deadline                         |
-| `reject`         | payee           | Any time while pending                      |
-| `refund`         | sender          | At or after the deadline                    |
+| Function         | Signer | Notes                                              |
+| ---------------- | ------ | -------------------------------------------------- |
+| `register_payee` | payee  | Once per address                                   |
+| `set_verified`   | admin  | Trust badge only, not required to receive          |
+| `set_admin`      | admin  | Rotate the admin key                               |
+| `send`           | sender | Payee must be registered, deadline within 366 days |
+| `claim`          | payee  | Before the deadline                                |
+| `reject`         | payee  | Any time while pending                             |
+| `refund`         | sender | At or after the deadline                           |
 
 The admin can never move funds. It only manages the verified badge.
 
 ## Storage
 
-| Key                 | Type         | Storage    |
-| ------------------- | ------------ | ---------- |
-| `Admin`             | `Address`    | instance   |
-| `RemittanceCount`   | `u64`        | instance   |
-| `Remittance(id)`    | `Remittance` | persistent |
-| `Payee(address)`    | `Payee`      | persistent |
+| Key               | Type         | Storage    |
+| ----------------- | ------------ | ---------- |
+| `Admin`           | `Address`    | instance   |
+| `RemittanceCount` | `u64`        | instance   |
+| `Remittance(id)`  | `Remittance` | persistent |
+| `Payee(address)`  | `Payee`      | persistent |
 
 Persistent entries have their TTL bumped on every write.
 
@@ -52,15 +52,15 @@ Persistent entries have their TTL bumped on every write.
 
 The backend indexer depends on these. Treat them as public API.
 
-| Event                 | Topic   | Data                                                      |
-| --------------------- | ------- | --------------------------------------------------------- |
-| `payee_registered`    | `payee` | name, category                                            |
-| `payee_verified`      | `payee` | verified                                                  |
-| `remittance_sent`     | `id`    | sender, payee, token, amount, reference, expires_at       |
-| `remittance_claimed`  | `id`    | payee, amount                                             |
-| `remittance_rejected` | `id`    | payee, amount                                             |
-| `remittance_refunded` | `id`    | sender, amount                                            |
-| `admin_changed`       |         | old_admin, new_admin                                      |
+| Event                 | Topic   | Data                                                |
+| --------------------- | ------- | --------------------------------------------------- |
+| `payee_registered`    | `payee` | name, category                                      |
+| `payee_verified`      | `payee` | verified                                            |
+| `remittance_sent`     | `id`    | sender, payee, token, amount, reference, expires_at |
+| `remittance_claimed`  | `id`    | payee, amount                                       |
+| `remittance_rejected` | `id`    | payee, amount                                       |
+| `remittance_refunded` | `id`    | sender, amount                                      |
+| `admin_changed`       |         | old_admin, new_admin                                |
 
 ## Known limits (MVP)
 
