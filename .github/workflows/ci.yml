@@ -25,6 +25,6 @@ jobs:
       - name: Test
         run: cargo test
       - name: Install Stellar CLI
-        uses: stellar/stellar-cli@v28.1.0
+        uses: stellar/stellar-cli@v30.0.1
       - name: Build WASM
         run: stellar contract build
