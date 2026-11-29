@@ -8,26 +8,38 @@ People abroad send money home for school fees, rent and hospital bills, and too 
 
 ## Repos
 
-| Repo                                        | What it is                                          |
-| ------------------------------------------- | --------------------------------------------------- |
-| **remitsure-contracts** (this repo)         | Soroban contract that locks, releases and refunds   |
-| [remitsure-backend](../remitsure-backend)   | API, event indexer, payee directory                 |
-| [remitsure-frontend](../remitsure-frontend) | Next.js app with Stellar wallet                     |
+| Repo                                                                  | What it is                                        |
+| --------------------------------------------------------------------- | ------------------------------------------------- |
+| **remitsure-contracts** (this repo)                                   | Soroban contract that locks, releases and refunds |
+| [remitsure-backend](https://github.com/remitsure/remitsure-backend)   | API, event indexer, payee directory               |
+| [remitsure-frontend](https://github.com/remitsure/remitsure-frontend) | Next.js app with Stellar wallet                   |
 
 ## Contract API
 
-| Function         | Who     | What                                                 |
-| ---------------- | ------- | ---------------------------------------------------- |
-| `register_payee` | payee   | Join the payee directory                             |
-| `set_verified`   | admin   | Add or remove the verified badge                     |
-| `send`           | sender  | Lock funds for a payee with a reference and deadline |
-| `claim`          | payee   | Collect before the deadline                          |
-| `reject`         | payee   | Turn it down, sender refunded at once                |
-| `refund`         | sender  | Take back unclaimed funds after the deadline         |
-| `get_remittance` | anyone  | Full record, the receipt                             |
-| `get_payee`      | anyone  | Payee profile                                        |
+| Function         | Who    | What                                                 |
+| ---------------- | ------ | ---------------------------------------------------- |
+| `register_payee` | payee  | Join the payee directory                             |
+| `set_verified`   | admin  | Add or remove the verified badge                     |
+| `send`           | sender | Lock funds for a payee with a reference and deadline |
+| `claim`          | payee  | Collect before the deadline                          |
+| `reject`         | payee  | Turn it down, sender refunded at once                |
+| `refund`         | sender | Take back unclaimed funds after the deadline         |
+| `get_remittance` | anyone | Full record, the receipt                             |
+| `get_payee`      | anyone | Payee profile                                        |
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the state machine, permissions, storage and events.
+
+## Docs
+
+| Doc                                  | What it covers                                         |
+| ------------------------------------ | ------------------------------------------------------ |
+| [Architecture](docs/ARCHITECTURE.md) | Lifecycle, state machine, permissions, storage         |
+| [Events](docs/EVENTS.md)             | Every event, its fields and how it is encoded on chain |
+| [Threat model](docs/THREAT_MODEL.md) | What each role can do, attacks considered, open risks  |
+| [Decisions](docs/adr/README.md)      | Why the contract works the way it does                 |
+| [Deployment](docs/DEPLOYMENT.md)     | Build, deploy, smoke test and verify the WASM          |
+| [Glossary](docs/GLOSSARY.md)         | Terms used across the three repos                      |
+| [Roadmap](ROADMAP.md)                | What comes next and what is needed before mainnet      |
 
 ## Quick start
 
@@ -46,10 +58,10 @@ make deploy-testnet
 
 ## Testnet deployment
 
-| | |
-| --- | --- |
+|          |                                                                                                                                                                         |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Contract | [`CBMGPXSBSDKU55QGZTILUOZLUB5IBVBQ2YLJPXDYYCR6CXV42W7LABKF`](https://stellar.expert/explorer/testnet/contract/CBMGPXSBSDKU55QGZTILUOZLUB5IBVBQ2YLJPXDYYCR6CXV42W7LABKF) |
-| Network | Stellar testnet |
+| Network  | Stellar testnet                                                                                                                                                         |
 
 ## Status
 
