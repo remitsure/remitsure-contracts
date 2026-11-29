@@ -10,7 +10,7 @@ rust-version = "1.84"
 license = "MIT"
 
 [workspace.dependencies]
-soroban-sdk = "28"
+soroban-sdk = "30"
 
 [profile.release]
 opt-level = "z"
